@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الدبابة الذكية - الوثيقة الكاملة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #e74c3c;
+            --accent-color: #3498db;
+            --dark-color: #1a252f;
+            --light-bg: #f8f9fa;
+            --border-color: #e2e8f0;
+            --text-color: #f0f4f8;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #0a0e17;
+            color: var(--text-color);
+            line-height: 1.8;
+            padding: 0;
+            margin: 0;
+            direction: rtl;
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(46, 204, 113, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(231, 76, 60, 0.1) 0%, transparent 50%);
+        }
+
+        /* تأثيرات النص */
+        @keyframes textGlow {
+            0% { text-shadow: 0 0 5px rgba(52, 152, 219, 0.5); }
+            50% { text-shadow: 0 0 20px rgba(52, 152, 219, 0.8); }
+            100% { text-shadow: 0 0 5px rgba(52, 152, 219, 0.5); }
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* تصميم الهيدر */
+        .main-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            animation: textGlow 3s ease-in-out infinite;
+        }
+
+        /* تصميم الأقسام */
+        .document-section {
+            background: rgba(30, 40, 60, 0.8);
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            border: 1px solid rgba(52, 152, 219, 0.3);
+            margin-bottom: 30px;
+            backdrop-filter: blur(5px);
+            transition: all 0.5s ease;
+        }
+
+        .document-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            border-color: var(--accent-color);
+        }
+
+        .section-header {
+            background: linear-gradient(90deg, var(--dark-color), var(--primary-color));
+            color: white;
+            padding: 20px;
+            margin: 0;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .section-header i {
+            margin-left: 15px;
+            font-size: 1.5rem;
+            color: var(--accent-color);
+        }
+
+        .section-header::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.5s ease;
+        }
+
+        .document-section:hover .section-header::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .section-content {
+            padding: 25px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .section-content.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-content p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .feature-list {
+            padding-right: 20px;
+            margin-bottom: 20px;
+        }
+
+        .feature-item {
+            margin-bottom: 10px;
+            position: relative;
+            padding-right: 25px;
+        }
+
+        .feature-item::before {
+            content: "•";
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        /* تأثيرات الترقيم */
+        .section-number {
+            background: white;
+            color: var(--primary-color);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 15px;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        /* تأثيرات الجداول */
+        .financial-section {
+            background: rgba(20, 30, 40, 0.9);
+            border-left: 5px solid var(--secondary-color);
+        }
+
+        .cost-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0;
+        }
+
+        .cost-table th {
+            background: rgba(52, 152, 219, 0.2);
+            padding: 15px;
+            text-align: right;
+            border-bottom: 2px solid var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        .cost-table td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(52, 152, 219, 0.1);
+            text-align: right;
+            transition: all 0.3s ease;
+        }
+
+        .cost-table tr:hover td {
+            background: rgba(52, 152, 219, 0.1);
+            color: white;
+        }
+
+        .cost-table tr:last-child td {
+            border-bottom: none;
+            font-weight: bold;
+            background: rgba(46, 204, 113, 0.1);
+            color: #2ecc71;
+        }
+
+        /* تأثيرات خاصة */
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @media (max-width: 768px) {
+            .main-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-header {
+                font-size: 1.3rem;
+            }
+        }
+        /*/////////////////////////////////////////////////////////////////*/
+
+        /* تأثيرات النص */
+        @keyframes textGlow {
+            0% { text-shadow: 0 0 5px rgba(52, 152, 219, 0.5); }
+            50% { text-shadow: 0 0 20px rgba(52, 152, 219, 0.8); }
+            100% { text-shadow: 0 0 5px rgba(52, 152, 219, 0.5); }
+        }
+
+        /* تأثيرات الخلفية */
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* تصميم الهيدر مع تأثيرات */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            animation: gradientShift 15s ease infinite;
+            background-size: 200% 200%;
+        }
+
+        .header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            animation: textGlow 3s ease-in-out infinite;
+        }
+
+        /* تصميم الأقسام مع تأثيرات */
+        .system {
+            background: rgba(30, 40, 60, 0.7);
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            border: 1px solid rgba(52, 152, 219, 0.3);
+            margin-bottom: 30px;
+            backdrop-filter: blur(5px);
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .system:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            border-color: var(--accent-color);
+        }
+
+        .system::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 60%, rgba(52, 152, 219, 0.1) 100%);
+            z-index: -1;
+        }
+
+        .system-title {
+            background: linear-gradient(90deg, var(--dark-color), var(--primary-color));
+            color: white;
+            padding: 20px;
+            margin: 0;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .system-title::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.5s ease;
+        }
+
+        .system:hover .system-title::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .system-title i {
+            margin-left: 15px;
+            font-size: 1.5rem;
+            color: var(--accent-color);
+        }
+
+        .components {
+            padding: 0;
+        }
+
+        .component {
+            padding: 18px 25px;
+            border-bottom: 1px solid rgba(52, 152, 219, 0.2);
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .component:hover {
+            background: rgba(52, 152, 219, 0.1);
+        }
+
+        .component::before {
+            content: "";
+            position: absolute;
+            right: 0;
+            top: 0;
+            height: 100%;
+            width: 3px;
+            background: var(--secondary-color);
+            transform: scaleY(0);
+            transform-origin: top;
+            transition: transform 0.3s ease;
+        }
+
+        .component:hover::before {
+            transform: scaleY(1);
+        }
+
+        .component-number {
+            background: var(--secondary-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-left: 15px;
+            flex-shrink: 0;
+            box-shadow: 0 4px 8px rgba(231, 76, 60, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .component:hover .component-number {
+            transform: rotate(15deg) scale(1.1);
+            box-shadow: 0 6px 12px rgba(231, 76, 60, 0.5);
+        }
+
+        .component-name {
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .component:hover .component-name {
+            color: white;
+        }
+
+        .component-name-en {
+            color: var(--accent-color);
+            font-family: monospace;
+            margin-right: 8px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .component:hover .component-name-en {
+            color: #7fdbff;
+        }
+
+        /* الدراسة المالية مع تأثيرات خاصة */
+        .financial-section {
+            background: rgba(20, 30, 40, 0.8);
+            border-left: 5px solid var(--secondary-color);
+            position: relative;
+        }
+
+        .financial-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 70%, rgba(231, 76, 60, 0.05) 100%);
+            z-index: -1;
+        }
+
+        .financial-title {
+            background: linear-gradient(90deg, var(--dark-color), #2c3e70);
+        }
+
+        .cost-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0;
+        }
+
+        .cost-table th {
+            background: rgba(52, 152, 219, 0.2);
+            padding: 15px;
+            text-align: right;
+            border-bottom: 2px solid var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        .cost-table td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(52, 152, 219, 0.1);
+            text-align: right;
+            transition: all 0.3s ease;
+        }
+
+        .cost-table tr:hover td {
+            background: rgba(52, 152, 219, 0.1);
+            color: white;
+        }
+
+        .cost-table tr:last-child td {
+            border-bottom: none;
+            font-weight: bold;
+            background: rgba(46, 204, 113, 0.1);
+            color: #2ecc71;
+        }
+
+        /* تأثيرات خاصة للجداول */
+        @keyframes tableRowHighlight {
+            0% { background-color: rgba(52, 152, 219, 0); }
+            50% { background-color: rgba(52, 152, 219, 0.1); }
+            100% { background-color: rgba(52, 152, 219, 0); }
+        }
+
+        .cost-table tr {
+            animation: tableRowHighlight 6s ease infinite;
+            animation-delay: calc(var(--tr-index) * 0.3s);
+        }
+
+        /* تأثيرات التمرير */
+        .section-content, .components {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .section-content.show, .components.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* التجاوبية */
+        @media (max-width: 768px) {
+            .component {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .component-number {
+                margin-left: 0;
+                margin-bottom: 10px;
+            }
+            
+            .cost-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* تأثيرات إضافية */
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(52, 152, 219, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(52, 152, 219, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(52, 152, 219, 0); }
+        }
+
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body>
+  <div class="container">
+      <!-- الهيدر الرئيسي -->
+      <header class="main-header pulse">
+          <h1>الدبابة الذكية القتالية (AI-WAR TANK)</h1>
+          <p></p>
+      </header>
+
+      <!-- المقدمة -->
+      <section class="document-section">
+          <div class="section-header">
+              <i class="fas fa-book-open"></i>
+              <h2>المقدمة</h2>
+          </div>
+          <div class="section-content">
+              <p>
+                  في ظل التحديات الأمنية المتزايدة والصراعات المعاصرة التي تعاني منها العديد من الدول، ومنها بلادنا، برزت الحاجة إلى حلول دفاعية ذكية تتمتع بالسرعة والدقة والاعتمادية. ونظرًا لغياب منظومات متطورة لرصد التهديدات الجوية والأرضية مثل الطائرات المسيّرة والمدرعات، جاءت فكرة هذا المشروع لتطوير نظام دفاعي آلي يجمع بين تقنيات الذكاء الاصطناعي، والرؤية الحاسوبية، وإنترنت الأشياء (IoT).
+              </p>
+          </div>
+      </section>
+
+      <!-- هدف المشروع -->
+      <section class="document-section">
+          <div class="section-header">
+              <h2>هدف المشروع</h2>
+          </div>
+          <div class="section-content">
+              <p>
+                  يهدف المشروع إلى إنشاء دبابة ذكية متعددة المهام، قادرة على رصد وتتبع الأهداف بشكل ذاتي، والتعرف عليها، واتخاذ القرار المناسب بناءً على نوع الهدف، وذلك باستخدام تقنيات حديثة تتمثل في:
+              </p>
+              <ul class="feature-list">
+                  <li class="feature-item">معالجة الصور عبر كاميرات عالية الدقة.</li>
+                  <li class="feature-item">استخدام نماذج ذكاء اصطناعي لتصنيف الأهداف.</li>
+                  <li class="feature-item">اعتماد حساسات متقدمة لرصد الحركة والاقتراب.</li>
+                  <li class="feature-item">ربط النظام بقاعدة بيانات لتسجيل وتحليل الأنماط.</li>
+              </ul>
+          </div>
+      </section>
+
+      <!-- الوصف الفني -->
+      <section class="document-section">
+          <div class="section-header">
+             
+              <h2>الوصف الفني للمشروع</h2>
+          </div>
+          <div class="section-content">
+              <p>
+                  يُعد هذا المشروع نموذجًا مطورًا لدبابة ذكية دفاعية، قادرة على التعامل مع تهديدات جوية وأرضية مثل:
+              </p>
+              <ul class="feature-list">
+                  <li class="feature-item">الطائرات بدون طيار (Drones).</li>
+                  <li class="feature-item">العربات والمدرعات المجهزة بتهديدات مسلحة.</li>
+              </ul>
+              <p>
+                  تم تزويد الدبابة بمنظومة رؤية تعتمد على كاميرات رقمية قادرة على تصوير وتحليل محيطها، يتم إرسال الصور إلى وحدة معالجة ذكية (مثل Raspberry Pi أو وحدة AI صغيرة) تقوم بتحديد نوع الهدف باستخدام خوارزميات ذكاء اصطناعي مثل YOLO أو CNN.
+              </p>
+              <p>
+                  بناءً على نوع التهديد، تقوم الدبابة باتخاذ القرار المناسب (مثل التتبع أو إصدار تنبيه أو تنفيذ حركة دفاعية). كما يتم استخدام حساسات مثل Ultrasonic وIR لرصد المسافة والاقتراب من الهدف بدقة، مع إمكانية ربط كل البيانات في قاعدة بيانات تسجل الأحداث وتحللها لتحسين أداء النظام مستقبلًا.
+              </p>
+              <p>
+                  يتميز برج الدبابة الذكي بقدرته على الدوران بزاوية 360 درجة لمراقبة وتحليل التهديدات الأرضية مثل المدرعات، في حين يمكنه التحرك بزاوية تصل إلى 75 درجة لأعلى بهدف تتبع ورصد الطائرات المسيّرة (Drones) بدقة.
+              </p>
+          </div>
+      </section>
+
+      <!-- باقي الأقسام التقنية (نفس الكود السابق) -->
+      <!-- الميكانيكا -->
+      <section class="document-section">
+          <div class="section-header">
+            <!--<div class="section-number">3</div>
+            <h2><i class="fas fa-cogs"></i> النظام الميكانيكي</h2>
+          </div>
+          <div class="section-content">
+              <ul class="feature-list">
+                  <li class="feature-item">هيكل دبابة مجنزرة (Track Frame)</li>
+                  <li class="feature-item">مجنزرات حديدية (Iron Tracks)</li>
+                  <li class="feature-item">عجلات توجيه (Idler & Drive Wheels)</li>
+                  <li class="feature-item">محركات DC عالية العزم مع جيربوكس</li>
+              </ul>
+          </div>-->
+      </section>
+
+      
+            <section class="document-section financial-section">
+          <div class="section-header">
+            <!-- <div class="section-number">8</div>
+              <h2><i class="fas fa-calculator"></i> الدراسة المالية</h2>
+          </div>
+          <div class="section-content">
+              <table class="cost-table">
+                  <thead>
+                      <tr>
+                          <th width="30%">البند</th>
+                          <th width="20%">التكلفة (USD)</th>
+                          <th width="50%">التفاصيل</th>
+                      </tr>
+                  </thead>
+                  <tbody>
+                      <tr>
+                          <td>التصميم والبحث</td>
+                          <td>100</td>
+                          <td>2 أشهر عمل لفريق متخصص</td>
+                      </tr>
+                      <tr>
+                          <td>النموذج الأولي</td>
+                          <td>600</td>
+                          <td>مواد وتصنيع واختبارات</td>
+                      </tr>
+                      <tr>
+                          <td>البرمجيات والذكاء الاصطناعي</td>
+                          <td>400</td>
+                          <td>تطوير وتدريب النماذج</td>
+                      </tr>
+                      <tr>
+                          <td><strong>الإجمالي</strong></td>
+                          <td><strong>1200</strong></td>
+                          <td></td>
+                      </tr>
+                  </tbody>
+              </table>
+          </div>
+      </section>-->>
+  </div>
+  <!-- ------------------------------------------------------------------------ -->
+  <div class="container">
+    <!-- الهيدر مع تأثيرات -->
+    <header class="header floating">
+        <h1>مكونات الدبابة الذكية القتالية (AI-WAR TANK)</h1>
+        <p></p>
+    </header>
+
+    <!-- الميكانيكا -->
+    <div class="system">
+        <h2 class="system-title"><i class="fas fa-cogs"></i> الميكانيكا والهيكل</h2>
+        <div class="components">
+            <div class="component">
+                <div class="component-number pulse">1.1</div>
+                <div class="component-name">هيكل دبابة مجنزرة <span class="component-name-en">(Track Frame)</span></div>
+            </div>
+            <div class="component">
+                <div class="component-number">1.2</div>
+                <div class="component-name">مجنزرات حديدية <span class="component-name-en">(Iron Tracks)</span></div>
+            </div>
+            <div class="component">
+                <div class="component-number">1.3</div>
+                <div class="component-name">عجلات توجيه <span class="component-name-en">(Idler & Drive Wheels)</span></div>
+            </div>
+            <div class="component">
+                <div class="component-number">1.4</div>
+                <div class="component-name">محركات DC عالية العزم مع جيربوكس</div>
+            </div>
+            <div class="component">
+                <div class="component-number">1.5</div>
+                <div class="component-name">هيكل معدني متين</div>
+            </div>
+            <div class="component">
+                <div class="component-number">1.6</div>
+                <div class="component-name">نظام تعليق زنبركي</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- الكهرباء -->
+    <div class="system">
+        <h2 class="system-title"><i class="fas fa-bolt"></i> الكهرباء والطاقة</h2>
+        <div class="components">
+            <div class="component">
+                <div class="component-number">2.1</div>
+                <div class="component-name">بطارية ليثيوم 12V أو <span class="component-name-en">3S LiPo</span></div>
+            </div>
+            <div class="component">
+                <div class="component-number">2.2</div>
+                <div class="component-name">دائرة توزيع جهد <span class="component-name-en">(Power Distribution Board)</span></div>
+            </div>
+            <div class="component">
+                <div class="component-number">2.3</div>
+                <div class="component-name">منظمات جهد <span class="component-name-en">(Voltage Regulators)</span></div>
+            </div>
+            <div class="component">
+                <div class="component-number">2.4</div>
+                <div class="component-name">شاحن بطارية <span class="component-name-en">LiPo</span></div>
+            </div>
+            <div class="component">
+                <div class="component-number">2.5</div>
+                <div class="component-name">مفاتيح تشغيل <span class="component-name-en">(Toggle/Slide Switches)</span></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- التحكم -->
+    <div class="system">
+        <h2 class="system-title"><i class="fas fa-microchip"></i> المعالجة والتحكم</h2>
+        <div class="components">
+            <div class="component">
+                <div class="component-number">3.1</div>
+                <div class="component-name">متحكم رئيسي: <span class="component-name-en">Raspberry Pi 4</span> أو <span class="component-name-en">Arduino Mega</span></div>
+            </div>
+            <div class="component">
+                <div class="component-number">3.2</div>
+                <div class="component-name">متحكم مساعد: <span class="component-name-en">Arduino Nano</span> (للمهام الفرعية)</div>
+            </div>
+            <div class="component">
+                <div class="component-number">3.3</div>
+                <div class="component-name">وحدات درايفر محركات <span class="component-name-en">(L298N / BTS7960)</span></div>
+            </div>
+            <div class="component">
+                <div class="component-number">3.4</div>
+                <div class="component-name">وحدات <span class="component-name-en">Relay</span> أو <span class="component-name-en">MOSFET</span></div>
+            </div>
+            <div class="component">
+                <div class="component-number">3.5</div>
+                <div class="component-name">وحدة تحكم بمحرك سيرفو</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- الذكاء الاصطناعي -->
+    <div class="system">
+        <h2 class="system-title"><i class="fas fa-brain"></i> الذكاء الاصطناعي والاستشعار</h2>
+        <div class="components">
+            <div class="component">
+                <div class="component-number">4.1</div>
+                <div class="component-name">كاميرا <span class="component-name-en">Raspberry Pi</span> أو <span class="component-name-en">USB HD</span></div>
+            </div>
+            <div class="component">
+                <div class="component-number">4.2</div>
+                <div class="component-name">حساس مسافة <span class="component-name-en">Ultrasonic (HC-SR04)</span></div>
+            </div>
+            <div class="component">
+                <div class="component-number">4.3</div>
+                <div class="component-name">حساس <span class="component-name-en">LiDAR</span> (مثل <span class="component-name-en">TF-Luna</span> أو <span class="component-name-en">YDLIDAR</span>)</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- الاتصالات -->
+    <div class="system">
+        <h2 class="system-title"><i class="fas fa-wifi"></i> الاتصالات والتحكم عن بعد</h2>
+        <div class="components">
+            <div class="component">
+                <div class="component-number">5.1</div>
+                <div class="component-name">وحدة <span class="component-name-en">WiFi (ESP8266</span> أو داخل الـ<span class="component-name-en">Raspberry)</span></div>
+            </div>
+            <div class="component">
+                <div class="component-number">5.2</div>
+                <div class="component-name">وحدة <span class="component-name-en">Bluetooth (HC-05)</span></div>
+            </div>
+            <div class="component">
+                <div class="component-number">5.3</div>
+                <div class="component-name">وحدة <span class="component-name-en">RF 433 MHz</span> (اختياري)</div>
+            </div>
+            <div class="component">
+                <div class="component-number">5.4</div>
+                <div class="component-name">وحدة إرسال فيديو <span class="component-name-en">(FPV Module)</span></div>
+            </div>
+            <div class="component">
+                <div class="component-number">5.5</div>
+                <div class="component-name">شاشة <span class="component-name-en">LCD</span> صغيرة (للعرض المحلي)</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- أنظمة الحركة -->
+    <div class="system">
+        <h2 class="system-title"><i class="fas fa-shield-alt"></i> أنظمة الحركة والإطلاق</h2>
+        <div class="components">
+            <div class="component">
+                <div class="component-number">6.1</div>
+                <div class="component-name">ليزر مؤشر <span class="component-name-en">(Laser Pointer Module)</span></div>
+            </div>
+            <div class="component">
+                <div class="component-number">6.2</div>
+                <div class="component-name">محرك سيرفو لتحريك السلاح</div>
+            </div>
+            <div class="component">
+                <div class="component-number">6.3</div>
+                <div class="component-name">نظام اطلاق طلقات ألعاب نارية مع مخزن للذخيرة (مبتكر)</div>
+            </div>
+            <div class="component">
+                <div class="component-number">6.4</div>
+                <div class="component-name">برج دوار <span class="component-name-en">(Turret Mechanism)</span></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- مكونات أخرى -->
+    <div class="system">
+        <h2 class="system-title"><i class="fas fa-tools"></i> مكونات إضافية</h2>
+        <div class="components">
+            <div class="component">
+                <div class="component-number">7.1</div>
+                <div class="component-name">أسلاك توصيل <span class="component-name-en">(Jumper Wires)</span></div>
+            </div>
+            <div class="component">
+                <div class="component-number">7.2</div>
+                <div class="component-name">بورد تجارب أو <span class="component-name-en">PCB</span></div>
+            </div>
+            <div class="component">
+                <div class="component-number">7.3</div>
+                <div class="component-name">مبردات صغيرة للمتحكم</div>
+            </div>
+            <div class="component">
+                <div class="component-number">7.4</div>
+                <div class="component-name">حامل كاميرا متحرك</div>
+            </div>
+            <div class="component">
+                <div class="component-number">7.5</div>
+                <div class="component-name">هيكل خارجي مدرع (تصميم حسب الرغبة)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- الدراسة المالية -->
+    <div class="system financial-section">
+        <h2 class="system-title financial-title">
+            <i class="fas fa-calculator"></i>
+            الدراسة المالية لمشروع الدبابة الذكية القتالية (AI-WAR TANK)
+        </h2>
+        <table class="cost-table">
+            <thead>
+                <tr>
+                    <th width="30%">البند</th>
+                    <th width="20%">التكلفة (USD)</th>
+                    <th width="50%">التفاصيل</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="--tr-index: 0;">
+                    <td>التصميم والبحث</td>
+                    <td>100</td>
+                    <td>2 أشهر عمل لفريق متخصص</td>
+                </tr>
+                <tr style="--tr-index: 1;">
+                    <td>النموذج الأولي</td>
+                    <td>600</td>
+                    <td>مواد وتصنيع واختبارات</td>
+                </tr>
+                <tr style="--tr-index: 2;">
+                    <td>البرمجيات والذكاء الاصطناعي</td>
+                    <td>400</td>
+                    <td>تطوير وتدريب النماذج</td>
+                </tr>
+                <tr style="--tr-index: 3;">
+                    <td>التجهيزات المخبرية</td>
+                    <td>100</td>
+                    <td>معدات اختبار وتطوير</td>
+                </tr>
+                <tr style="--tr-index: 4;">
+                    <td><strong>إجمالي التكاليف الأولية</strong></td>
+                    <td><strong>1200</strong></td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+  <script>
+      // تأثيرات التمرير
+      document.addEventListener('DOMContentLoaded', function() {
+          const contents = document.querySelectorAll('.section-content');
+          
+          const observer = new IntersectionObserver((entries) => {
+              entries.forEach(entry => {
+                  if (entry.isIntersecting) {
+                      entry.target.classList.add('show');
+                  }
+              });
+          }, { threshold: 0.1 });
+          
+          contents.forEach(content => {
+              observer.observe(content);
+          });
+
+          // تأثيرات عشوائية للعناصر
+          const features = document.querySelectorAll('.feature-item');
+          features.forEach((feature, index) => {
+              feature.style.transitionDelay = `${index * 0.1}s`;
+          });
+      });
+      //////////////////////////////////////////////////////////////////////
+      // تأثيرات التمرير
+      document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('.section-content, .components');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('show');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+            // تأثيرات عشوائية للأرقام
+            const numbers = document.querySelectorAll('.component-number');
+            numbers.forEach((num, index) => {
+                num.style.setProperty('--delay', `${index * 0.1}s`);
+                num.style.animationDelay = `calc(var(--delay) + ${Math.random() * 0.5}s`;
+            });
+        });
+  </script>
+</body>
+</html>
